@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
-import styles from "./AiChat.module.css";
+import styles from "./Aichat.module.css";
 
 const API_URL = "http://localhost:5000";
 
