@@ -1,0 +1,33 @@
+
+.button {
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.primary {
+  background: #6254e7;
+  color: white;
+}
+
+.primary:hover {
+  background: #5042d5;
+}
+
+.secondary {
+  background: #eef0ff;
+  color: #6254e7;
+}
+
+.danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

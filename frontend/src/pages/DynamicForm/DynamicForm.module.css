@@ -1,0 +1,155 @@
+
+/* Main container */
+.container {
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* Form card */
+.formCard {
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.formCard h2 {
+  margin: 0 0 8px;
+  color: #1f2937;
+  font-size: 25px;
+}
+
+.formCard p {
+  color: #6b7280;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* Form fields layout */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 25px 0;
+}
+
+/* Individual field */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-weight: 600;
+  color: #374151;
+  font-size: 14px;
+}
+
+.field label span {
+  color: #dc2626;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1f2937;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Submit button */
+.submitButton {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.submitButton:hover {
+  background: #1d4ed8;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Cancel button */
+.formCard form button[type="button"] {
+  padding: 12px 22px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.formCard form button[type="button"]:hover {
+  background: #e5e7eb;
+}
+
+/* Error and success messages */
+.error {
+  color: #dc2626 !important;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.success {
+  color: #15803d !important;
+  font-weight: 600;
+  margin-top: 18px;
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  .formCard {
+    padding: 22px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .formCard {
+    padding: 17px;
+  }
+
+  .formCard h2 {
+    font-size: 21px;
+  }
+
+  .submitButton {
+    width: 100%;
+  }
+}

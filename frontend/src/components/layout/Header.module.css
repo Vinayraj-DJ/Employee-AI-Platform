@@ -1,0 +1,252 @@
+
+/* ================================
+   HEADER MAIN CONTAINER
+================================ */
+
+.header {
+  height: 75px;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #eaecf2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-sizing: border-box;
+}
+
+/* ================================
+   LEFT AND RIGHT SECTIONS
+================================ */
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ================================
+   SEARCH BOX
+================================ */
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f7f8fc;
+  padding: 11px 14px;
+  border-radius: 8px;
+  width: 300px;
+  color: #8992a3;
+  transition: all 0.2s ease;
+}
+
+.searchBox:focus-within {
+  background: #ffffff;
+  box-shadow: 0 0 0 2px #e5e1ff;
+}
+
+.searchBox input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: #252b3b;
+}
+
+.searchBox input::placeholder {
+  color: #8992a3;
+}
+
+/* ================================
+   MENU BUTTON
+================================ */
+
+.menuButton {
+  display: none;
+  border: none;
+  background: transparent;
+  color: #687386;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 5px;
+}
+
+/* ================================
+   NOTIFICATION BUTTON
+================================ */
+
+.iconButton {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: #687386;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.iconButton:hover {
+  color: #6254e7;
+}
+
+.notificationDot {
+  width: 7px;
+  height: 7px;
+  background: #ef4444;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* ================================
+   PROFILE SECTION
+================================ */
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  background: #efedff;
+  color: #6254e7;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profileInfo strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: #252b3b;
+}
+
+.profileInfo span {
+  font-size: 11px;
+  color: #8992a3;
+  text-transform: capitalize;
+}
+
+/* ================================
+   LOGOUT BUTTON
+================================ */
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.logoutButton:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.logoutButton:active {
+  transform: scale(0.97);
+}
+
+.logoutButton svg {
+  flex-shrink: 0;
+}
+
+/* ================================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 15px;
+    height: 70px;
+  }
+
+  .left,
+  .right {
+    gap: 12px;
+  }
+
+  .menuButton {
+    display: flex;
+  }
+
+  .searchBox {
+    width: 180px;
+    padding: 10px;
+  }
+
+  .profileInfo {
+    display: none;
+  }
+}
+
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 480px) {
+  .header {
+    padding: 0 10px;
+    height: 65px;
+  }
+
+  .left,
+  .right {
+    gap: 8px;
+  }
+
+  .searchBox {
+    width: 120px;
+    padding: 9px;
+  }
+
+  .searchBox input {
+    font-size: 11px;
+  }
+
+  .avatar {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+  }
+
+  .logoutButton {
+    padding: 8px;
+    gap: 0;
+  }
+
+  .logoutButton span {
+    display: none;
+  }
+}

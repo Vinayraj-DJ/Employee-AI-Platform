@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+**/dist/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test data and documents
+/3d_analytics_test_data.csv
+/3d_analytics_test_data_guide.pdf
+/Notice_of_adv_je_2026.pdf
+/apple.jpg
+/date-test.csv
+/employees-invalid.csv
+/employees-mixed.csv
+/employees-test.csv.txt
+/employees.csv
+/id card.jpg

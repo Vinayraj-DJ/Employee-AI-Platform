@@ -1,0 +1,23 @@
+
+.layout {
+  min-height: 100vh;
+}
+
+.main {
+  margin-left: 250px;
+  min-height: 100vh;
+}
+
+.content {
+  padding: 30px;
+}
+
+@media (max-width: 768px) {
+  .main {
+    margin-left: 0;
+  }
+
+  .content {
+    padding: 18px;
+  }
+}

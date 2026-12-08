@@ -1,0 +1,275 @@
+
+/* MAIN CONTAINER */
+.container {
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.heading {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.description {
+  color: #666;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+/* OPERATION BUTTONS */
+.operationButtons {
+  display: flex;
+  gap: 15px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+.operationButton {
+  padding: 12px 22px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.operationButton:hover {
+  border-color: #5b45d6;
+  color: #5b45d6;
+}
+
+.active {
+  background: #5b45d6 !important;
+  color: white !important;
+  border-color: #5b45d6 !important;
+}
+
+/* FORM CONTAINER */
+.formContainer {
+  max-width: 750px;
+  padding: 25px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.formContainer h2 {
+  margin-bottom: 20px;
+  font-size: 21px;
+  color: #222;
+}
+
+.formContainer label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* INPUTS */
+.input,
+.textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: #5b45d6;
+  box-shadow: 0 0 0 2px rgba(91, 69, 214, 0.1);
+}
+
+.textarea {
+  margin-top: 5px;
+  resize: vertical;
+  min-height: 220px;
+  line-height: 1.5;
+}
+
+.hint {
+  color: #777;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* SUBMIT BUTTON */
+.submitButton {
+  margin-top: 22px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 7px;
+  background: #5b45d6;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.submitButton:hover {
+  background: #4633b5;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* SUCCESS MESSAGE */
+.success {
+  max-width: 750px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 1px solid #a7e3bd;
+  border-radius: 8px;
+  background: #edfff3;
+  color: #16743b;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ERROR MESSAGE */
+.error {
+  max-width: 750px;
+  margin-top: 15px;
+  padding: 14px 16px;
+  border: 1px solid #f2b5b5;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #c62828;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* DELETE WARNING */
+.warning {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 7px;
+  background: #fff7e6;
+  color: #a15c00;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* INSERT RESULT SUMMARY */
+.resultContainer {
+  max-width: 750px;
+  margin-top: 22px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.resultContainer h3 {
+  margin-bottom: 18px;
+  font-size: 19px;
+  color: #222;
+}
+
+.resultGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.resultCard {
+  padding: 16px 10px;
+  background: #f8f7ff;
+  border: 1px solid #e5e1ff;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+
+.resultCard span {
+  font-size: 12px;
+  color: #666;
+}
+
+.resultCard strong {
+  font-size: 25px;
+  color: #5b45d6;
+}
+
+/* VALIDATION ERROR DETAILS */
+.errorDetails {
+  margin-top: 20px;
+  padding: 15px;
+  background: #fff5f5;
+  border-radius: 8px;
+  border: 1px solid #f2b5b5;
+}
+
+.errorDetails h4 {
+  color: #c62828;
+  margin-bottom: 10px;
+}
+
+.errorDetails p {
+  color: #a52a2a;
+  font-size: 13px;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  .heading {
+    font-size: 23px;
+  }
+
+  .operationButtons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .operationButton {
+    width: 100%;
+  }
+
+  .formContainer {
+    padding: 17px;
+  }
+
+  .resultGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 400px) {
+  .resultGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .submitButton {
+    width: 100%;
+  }
+}

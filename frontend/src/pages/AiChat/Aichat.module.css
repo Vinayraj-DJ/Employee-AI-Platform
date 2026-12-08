@@ -1,0 +1,530 @@
+
+.page {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #262626;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Header */
+
+.header {
+  min-height: 65px;
+  padding: 14px 25px;
+  border-bottom: 1px solid #eeeeee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerTitle svg {
+  color: #555555;
+}
+
+.headerTitle h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.headerSubtitle {
+  color: #888888;
+  font-size: 13px;
+}
+
+/* Chat area */
+
+.chatArea {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  box-sizing: border-box;
+}
+
+.chatArea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatArea::-webkit-scrollbar-thumb {
+  background: #dddddd;
+  border-radius: 10px;
+}
+
+.messageRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.assistantRow {
+  justify-content: flex-start;
+}
+
+.userRow {
+  justify-content: flex-end;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #444444;
+}
+
+.messageBubble {
+  max-width: 82%;
+  padding: 11px 15px;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.assistantBubble {
+  background: transparent;
+  color: #303030;
+  padding-left: 0;
+}
+
+/* Allow table responses to use available chat width */
+.assistantBubble:has(.tableWrapper) {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.userBubble {
+  background: #f1f1f1;
+  color: #222222;
+  border-radius: 20px;
+  padding: 12px 17px;
+}
+
+.userBubble p {
+  margin: 0;
+}
+
+/* Markdown response */
+
+.markdownContent {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #303030;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.markdownContent h1,
+.markdownContent h2,
+.markdownContent h3 {
+  color: #222222;
+  line-height: 1.4;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.markdownContent h1 {
+  font-size: 22px;
+}
+
+.markdownContent h2 {
+  font-size: 19px;
+}
+
+.markdownContent h3 {
+  font-size: 17px;
+}
+
+.markdownContent p {
+  margin: 8px 0;
+}
+
+.markdownContent ul,
+.markdownContent ol {
+  padding-left: 25px;
+  margin: 10px 0;
+}
+
+.markdownContent li {
+  margin-bottom: 6px;
+}
+
+.markdownContent strong {
+  color: #222222;
+  font-weight: 700;
+}
+
+.markdownContent a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.markdownContent blockquote {
+  border-left: 3px solid #cccccc;
+  padding-left: 13px;
+  margin: 12px 0;
+  color: #666666;
+}
+
+.markdownContent pre {
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 15px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.markdownContent code {
+  font-family: Consolas, monospace;
+  background: #f1f1f1;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.markdownContent pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* Table horizontal scrolling */
+
+.tableWrapper {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 14px 0;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.tableWrapper table {
+  width: max-content !important;
+  min-width: max-content !important;
+  border-collapse: collapse;
+  table-layout: auto;
+  margin: 0;
+}
+
+.tableWrapper th,
+.tableWrapper td {
+  border: 1px solid #dddddd;
+  padding: 10px 14px;
+  text-align: left;
+  min-width: 120px;
+  width: max-content;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
+
+.tableWrapper th {
+  background: #f4f4f4;
+  font-weight: 600;
+}
+
+.tableWrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tableWrapper::-webkit-scrollbar-thumb {
+  background: #bdbdbd;
+  border-radius: 10px;
+}
+
+.tableWrapper::-webkit-scrollbar-track {
+  background: #f4f4f4;
+}
+
+.markdownContent hr {
+  border: none;
+  border-top: 1px solid #eeeeee;
+  margin: 18px 0;
+}
+
+/* Loading */
+
+.loadingRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.loadingText {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #777777;
+  font-size: 14px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Composer section */
+
+.composerArea {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 12px 24px 15px;
+  box-sizing: border-box;
+}
+
+.composer {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 10px;
+  border: 1px solid #dddddd;
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.composer:focus-within {
+  border-color: #bdbdbd;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09);
+}
+
+/* Plus button */
+
+.uploadWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-bottom: 2px;
+}
+
+.plusButton {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.plusButton:hover {
+  background: #eeeeee;
+}
+
+.plusButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Upload popup */
+
+.uploadMenu {
+  position: absolute;
+  bottom: 52px;
+  left: 0;
+  width: 190px;
+  padding: 7px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 13px;
+  box-shadow: 0 5px 22px rgba(0, 0, 0, 0.13);
+  z-index: 20;
+}
+
+.uploadMenu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #333333;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.uploadMenu button:hover {
+  background: #f3f3f3;
+}
+
+/* Input */
+
+.messageInput {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  max-height: 140px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #222222;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 8px 0;
+}
+
+.messageInput::placeholder {
+  color: #888888;
+}
+
+.messageInput:disabled {
+  cursor: not-allowed;
+}
+
+/* Send button */
+
+.sendButton {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #222222;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 2px;
+  transition: background 0.2s;
+}
+
+.sendButton:hover:not(:disabled) {
+  background: #444444;
+}
+
+.sendButton:disabled {
+  background: #dddddd;
+  color: #888888;
+  cursor: not-allowed;
+}
+
+/* Document context */
+
+.contextNotice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 9px 13px;
+  background: #f5f5f5;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  color: #555555;
+  font-size: 12px;
+}
+
+.contextNotice button {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #666666;
+  cursor: pointer;
+}
+
+/* Footer */
+
+.footerText {
+  margin: 10px 0 0;
+  text-align: center;
+  color: #999999;
+  font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .header {
+    padding: 12px 16px;
+  }
+
+  .headerSubtitle {
+    display: none;
+  }
+
+  .chatArea {
+    padding: 20px 14px;
+    gap: 20px;
+  }
+
+  .composerArea {
+    padding: 10px 12px 13px;
+  }
+
+  .messageBubble {
+    max-width: 90%;
+  }
+
+  .markdownContent {
+    font-size: 14px;
+  }
+
+  .composer {
+    min-height: 54px;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerTitle h2 {
+    font-size: 17px;
+  }
+
+  .messageBubble {
+    max-width: 92%;
+  }
+
+  .footerText {
+    font-size: 10px;
+  }
+}
