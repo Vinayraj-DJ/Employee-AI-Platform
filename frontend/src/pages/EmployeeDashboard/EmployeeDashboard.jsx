@@ -32,7 +32,7 @@ function EmployeeDashboard() {
         setError("");
 
         const response = await fetch(
-          "http://localhost:5000/api/employees/me",
+          "https://employee-ai-platform.onrender.com/api/employees/me",
           {
             method: "GET",
             headers: {

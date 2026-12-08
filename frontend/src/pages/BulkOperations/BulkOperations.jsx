@@ -107,7 +107,7 @@ function BulkOperations() {
 
       // SEND REQUEST TO BACKEND WITH JWT TOKEN
       const response = await fetch(
-        "http://localhost:5000/api/employees/bulk",
+        "https://employee-ai-platform.onrender.com/api/employees/bulk",
         {
           method,
           headers: {

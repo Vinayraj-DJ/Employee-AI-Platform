@@ -47,7 +47,7 @@ function EmployeeRegistration() {
       const token = sessionStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/register-employee",
+        "https://employee-ai-platform.onrender.com/api/auth/register-employee",
         {
           method: "POST",
           headers: {

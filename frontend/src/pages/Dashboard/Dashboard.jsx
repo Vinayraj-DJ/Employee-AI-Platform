@@ -55,7 +55,7 @@ function Dashboard() {
 
         // Send JWT token to backend
         const response = await fetch(
-          "http://localhost:5000/api/employees/dashboard",
+          "https://employee-ai-platform.onrender.com/api/employees/dashboard",
           {
             method: "GET",
             headers: {

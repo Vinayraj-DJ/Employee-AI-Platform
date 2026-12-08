@@ -15,7 +15,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import styles from "./Aichat.module.css";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://employee-ai-platform.onrender.com";
 
 function AiChat() {
   const { token } = useAuth();

@@ -41,7 +41,7 @@ function DynamicForm() {
 
         // Get dynamic form configuration
         const formResponse = await fetch(
-          "http://localhost:5000/api/forms/employee",
+          "https://employee-ai-platform.onrender.com/api/forms/employee",
           {
             headers: authHeaders,
           }
@@ -58,7 +58,7 @@ function DynamicForm() {
         // If edit mode, fetch existing employee
         if (editId) {
           const employeeResponse = await fetch(
-            `http://localhost:5000/api/employees/${editId}`,
+            `https://employee-ai-platform.onrender.com/api/employees/${editId}`,
             {
               headers: authHeaders,
             }
@@ -164,8 +164,8 @@ function DynamicForm() {
       }
 
       const url = isEditMode
-        ? `http://localhost:5000/api/employees/${editId}`
-        : "http://localhost:5000/api/employees";
+        ? `https://employee-ai-platform.onrender.com/api/employees/${editId}`
+        : "https://employee-ai-platform.onrender.com/api/employees";
 
       const response = await fetch(url, {
         method: isEditMode ? "PUT" : "POST",

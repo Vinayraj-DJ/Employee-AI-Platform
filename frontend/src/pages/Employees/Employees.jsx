@@ -92,7 +92,7 @@ function Employees() {
         }
 
         const response = await fetch(
-          `http://localhost:5000/api/employees?${params}`,
+          `https://employee-ai-platform.onrender.com/api/employees?${params}`,
           {
             method: "GET",
             headers: {
@@ -147,7 +147,7 @@ function Employees() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/employees/${employeeId}`,
+        `https://employee-ai-platform.onrender.com/api/employees/${employeeId}`,
         {
           method: "DELETE",
           headers: {
@@ -216,7 +216,7 @@ function Employees() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/employees/${editingEmployee.id}`,
+        `https://employee-ai-platform.onrender.com/api/employees/${editingEmployee.id}`,
         {
           method: "PUT",
           headers: {

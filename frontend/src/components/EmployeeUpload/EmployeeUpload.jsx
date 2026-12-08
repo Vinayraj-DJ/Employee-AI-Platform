@@ -62,7 +62,7 @@ function EmployeeUpload() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/employees/upload",
+        "https://employee-ai-platform.onrender.com/api/employees/upload",
         {
           method: "POST",
           headers: {
