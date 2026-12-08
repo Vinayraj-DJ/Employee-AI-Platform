@@ -23,28 +23,35 @@ const app = express();
 
 const allowedOrigins = [
   "http://localhost:5173",
+  "https://frontend-ecru-pi-10.vercel.app",
   process.env.FRONTEND_URL,
 ].filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests without an origin (e.g. Postman)
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
+      console.error("Blocked CORS origin:", origin);
       return callback(new Error("Not allowed by CORS"));
     },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
+// Handle preflight requests
+app.options(/.*/, cors());
+
 // ==================================
-// BODY PARSING MIDDLEWARE
+// BODY PARSING
 // ==================================
 
 app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({ extended: true }));
 
 // ==================================
 // WELCOME API
@@ -58,24 +65,28 @@ app.get("/", (req, res) => {
 });
 
 // ==================================
-// DATABASE HEALTH API
+// DATABASE HEALTH CHECK
 // ==================================
 
 app.get("/api/health/db", async (req, res) => {
   try {
     const result = await pool.query("SELECT NOW()");
 
-    res.status(200).json({
+    console.log("PostgreSQL connection successful");
+
+    return res.status(200).json({
       success: true,
       message: "PostgreSQL connected successfully",
       databaseTime: result.rows[0].now,
     });
   } catch (error) {
-    console.error("Database connection error:", error.message);
+    // Detailed error for Render logs
+    console.error("Database connection error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Database connection failed",
+      errorCode: error.code || "UNKNOWN",
     });
   }
 });
@@ -123,7 +134,11 @@ app.use("/api/image", imageRoutes);
 app.use((error, req, res, next) => {
   console.error("Server error:", error);
 
-  res.status(error.status || 500).json({
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  return res.status(error.status || 500).json({
     success: false,
     message: error.message || "Internal Server Error",
   });
